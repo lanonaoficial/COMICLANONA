@@ -846,3 +846,50 @@
     "descripcion": "Descripción: Primer volumen de esta icónica obra de aventura, comedia y artes marciales creada por Akira Toriyama. La historia sigue a Son Goku, un chico con cola de simio y fuerza extraordinaria que vive solo en el bosque tras la muerte de su abuelo, hasta que conoce a Bulma y juntos salen en busca de las siete Esferas del Dragón para invocar a Shenlong.\n\nDetalles: Edición física tipo réplica de alta calidad en español (formato rústica con sobrecubierta), con excelente nitidez de impresión, lectura tradicional japonesa (de derecha a izquierda) e incluye su propio separador coleccionable. Ideal para iniciar la serie o para fans del manga clásico de aventura y acción."
   }
 ]
+[
+  {
+    "id": "TCG-13",
+    "categoria": "TCG",
+    "nombre": "🧾 Álbum / Carpeta para Cartas Coleccionables (Rojo - Textura Fibra de Carbono)",
+    "precio": 80000,
+    "imagen": "productos/berserk-tomo-1/teto3/figura_77.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_78.heic.webp,",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "Descripción: Carpeta archivadora para cartas coleccionables (Magic: The Gathering, Pokémon, TCG) en color rojo con acabado texturizado tipo fibra de carbono.\n\nDetalles: Excelente acabado con costuras reforzadas, cubierta rígida y diseño de alta protección para organizar y cuidar mazos o colecciones completas."
+  },
+  {
+    "id": "TCG-15",
+    "categoria": "TCG",
+    "nombre": "🧾 Protectores / Inner Sleeves Milkero para Cartas (100 Unidades)",
+    "precio": 24000,
+    "imagen": "productos/berserk-tomo-1/teto3/figura_73.heic.webp. \nproductos/berserk-tomo-1/teto3/figura_74.heic.webp,",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "Descripción: Paquete de 100 protectores internos (inner sleeves) ideales para cartas de tamaño estándar como Magic: The Gathering o Pokémon TCG.\n\nDetalles: Medidas de 89 mm x 64 mm, libres de ácido y PVC, perfectos para protección doble (double sleeving)."
+  },
+  {
+    "id": "TCG-16",
+    "categoria": "TCG",
+    "nombre": "🧾 Toploaders Rígidos para Cartas",
+    "precio": 1499,
+    "imagen": "productos/berserk-tomo-1/teto3/figura_75.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_76.heic.webp,",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "Descripción: Protectores rígidos transparentes (toploaders) de alta resistencia para cartas coleccionables de tamaño estándar (Magic: The Gathering, Pokémon TCG, etc.).\n\nDetalles: Excelente transparencia y grosor para proteger cartas valiosas contra dobleces, polvo y daños durante su almacenamiento o transporte."
+  },
+  {
+    "id": "TCG-17",
+    "categoria": "TCG",
+    "nombre": "🧾 **Sobres de Juego Magic: The Gathering - Realidad Fracturada (Español)**",
+    "precio": 24993,
+    "imagen": "productos/berserk-tomo-1/teto3/figura_68.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_69.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_70.heic.webp,",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "* **Descripción:** Sobres de juego coleccionables en español de Magic: The Gathering correspondientes a la colección Realidad Fracturada.\n* **Detalles:** Cada sobre contiene 14 cartas, con 2 o más cartas legendarias en cada sobre, ideal para jugadores y coleccionistas."
+  },
+  {
+    "id": "TCG-19",
+    "categoria": "TCG",
+    "nombre": "🧾 Sobres de Booster Pack OP-15 One Piece Card Game (Japonés)",
+    "precio": 19996,
+    "imagen": "productos/berserk-tomo-1/teto3/figura_71.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_72.heic.webp,",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "Descripción: Sobres de refuerzo coleccionables en japonés del One Piece Card Game (OP-15 \"Aventura en la Isla de los Dioses\").\n\nDetalles: Producto 100% original de Bandai, ideal para jugadores y coleccionistas del TCG."
+  }
+]
