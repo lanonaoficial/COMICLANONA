@@ -857,9 +857,9 @@
   {
     "id": "TCG-15",
     "categoria": "TCG",
-    "nombre": "🧾 Protectores / Inner Sleeves Milkero para Cartas",
+    "nombre": "🧾 Protectores / Inner Sleeves Milkero para Cartas (100 Unidades)",
     "precio": 24000,
-    "imagen": "productos/berserk-tomo-1/teto3/figura_73.heic.webp. \nproductos/berserk-tomo-1/teto3/figura_74.heic.webp,",
+    "imagen": "productos/berserk-tomo-1/teto3/figura_73.heic.webp,\nproductos/berserk-tomo-1/teto3/figura_74.heic.webp",
     "disponibilidad": "DISPONIBLE",
     "descripcion": "Descripción: Paquete de 100 protectores internos (inner sleeves) ideales para cartas de tamaño estándar como Magic: The Gathering o Pokémon TCG.\n\nDetalles: Medidas de 89 mm x 64 mm, libres de ácido y PVC, perfectos para protección doble (double sleeving)."
   },
@@ -870,7 +870,7 @@
     "precio": 1500,
     "imagen": "productos/berserk-tomo-1/teto3/figura_75.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_76.heic.webp,",
     "disponibilidad": "DISPONIBLE",
-    "descripcion": "Descripción: Protector rígidos transparentes (toploaders) de alta resistencia para cartas coleccionables de tamaño estándar (Magic: The Gathering, Pokémon TCG, etc.).\n\nDetalles: Excelente transparencia y grosor para proteger cartas valiosas contra dobleces, polvo y daños durante su almacenamiento o transporte."
+    "descripcion": "Descripción: Protectores rígidos transparentes (toploaders) de alta resistencia para cartas coleccionables de tamaño estándar (Magic: The Gathering, Pokémon TCG, etc.).\n\nDetalles: Excelente transparencia y grosor para proteger cartas valiosas contra dobleces, polvo y daños durante su almacenamiento o transporte."
   },
   {
     "id": "TCG-17",
@@ -889,5 +889,15 @@
     "imagen": "productos/berserk-tomo-1/teto3/figura_71.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_72.heic.webp,",
     "disponibilidad": "DISPONIBLE",
     "descripcion": "Descripción: Sobres de refuerzo coleccionables en japonés del One Piece Card Game (OP-15 \"Aventura en la Isla de los Dioses\").\n\nDetalles: Producto 100% original de Bandai, ideal para jugadores y coleccionistas del TCG."
+  },
+  {
+    "id": "TCG-20",
+    "categoria": "TCG",
+    "nombre": "🃏 Sobre de Refuerzo Pokémon TCG: Mega Evolution — Delta Reign (Inglés)",
+    "precio": 28000,
+    "imagen": "productos/berserk-tomo-1/TCG/20261203_135538.webp, \nproductos/berserk-tomo-1/TCG/20261203_135542.webp, \nproductos/berserk-tomo-1/TCG/20261203_135548.webp",
+    "disponibilidad": "DISPONIBLE",
+    "descripcion": "Descripción: Sobre de expansión oficial (Booster Pack) en inglés de la colección Mega Evolution — Delta Reign (ME06), protagonizada por el regreso de poderosas Megaevoluciones como Mega Rayquaza ex, Mega Malamar ex, Mega Golurk ex y Mega Golisopod ex. El set reúne más de 135 cartas (incluyendo ilustraciones especiales, cartas Ultra Raras y los nuevos Estadios Legendarios de doble carta), ideal para jugadores competitivos y coleccionistas que buscan chase cards de alto valor."
   }
 ]
+  
