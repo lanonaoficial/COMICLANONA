@@ -482,7 +482,7 @@
     "nombre": "🧾 Figura Rudo / Personaje - Gachiakuta",
     "precio": 110000,
     "imagen": "productos/berserk-tomo-1/teto7/figura_19.webp, \nproductos/berserk-tomo-1/teto7/figura_20.webp, \nproductos/berserk-tomo-1/teto7/figura_21.webp,",
-    "disponibilidad": "DISPONIBLE",
+    "disponibilidad": "AGOTADO",
     "descripcion": "Descripción: Figura coleccionable del anime y manga Gachiakuta con diseño detallado y vestimenta característica.\n\nDetalles: Viene con su caja original de presentación.\n\n⚡ Disponibilidad: ¡Entrega inmediata!"
   },
   {
@@ -671,7 +671,7 @@
     "nombre": "🧾 Figura Goku Black Super Saiyan Rosé - Dragon Ball Z",
     "precio": 140000,
     "imagen": "productos/berserk-tomo-1/teto6/figura_13.heic.webp, \nproductos/berserk-tomo-1/teto6/figura_14.heic.webp, \nproductos/berserk-tomo-1/teto7/figura_15.webp,",
-    "disponibilidad": "DISPONIBLE",
+    "disponibilidad": "AGOTADO",
     "descripcion": "Descripción: Figura coleccionable articulada de Goku Black en su fase Super Saiyan Rosé sobre una base temática con detalles de esferas del dragón.\n\nDetalles: Incluye múltiples rostros intercambiables, manos adicionales, esfera del dragón y accesorios.\n\n⚡ Disponibilidad: ¡Entrega inmediata!"
   },
   {
@@ -855,7 +855,7 @@
     "descripcion": "Descripción: Carpeta archivadora para cartas coleccionables (Magic: The Gathering, Pokémon, TCG) en color rojo con acabado texturizado tipo fibra de carbono.\n\nDetalles: Excelente acabado con costuras reforzadas, cubierta rígida y diseño de alta protección para organizar y cuidar mazos o colecciones completas."
   },
   {
-    "id": "TCG-15",
+    "id": " ",
     "categoria": "TCG",
     "nombre": "🧾 Protectores / Inner Sleeves Milkero para Cartas (100 Unidades)",
     "precio": 24000,
@@ -867,7 +867,7 @@
     "id": "TCG-16",
     "categoria": "TCG",
     "nombre": "🧾 Toploaders Rígidos para Cartas",
-    "precio": 1500,
+    "precio": 1499,
     "imagen": "productos/berserk-tomo-1/teto3/figura_75.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_76.heic.webp,",
     "disponibilidad": "DISPONIBLE",
     "descripcion": "Descripción: Protectores rígidos transparentes (toploaders) de alta resistencia para cartas coleccionables de tamaño estándar (Magic: The Gathering, Pokémon TCG, etc.).\n\nDetalles: Excelente transparencia y grosor para proteger cartas valiosas contra dobleces, polvo y daños durante su almacenamiento o transporte."
@@ -878,14 +878,14 @@
     "nombre": "🧾 **Sobres de Juego Magic: The Gathering - Realidad Fracturada (Español)**",
     "precio": 25000,
     "imagen": "productos/berserk-tomo-1/teto3/figura_68.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_69.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_70.heic.webp,",
-    "disponibilidad": "AGOTADO",
+    "disponibilidad": "DISPONIBLE",
     "descripcion": "* **Descripción:** Sobres de juego coleccionables en español de Magic: The Gathering correspondientes a la colección Realidad Fracturada.\n* **Detalles:** Cada sobre contiene 14 cartas, con 2 o más cartas legendarias en cada sobre, ideal para jugadores y coleccionistas."
   },
   {
     "id": "TCG-19",
     "categoria": "TCG",
     "nombre": "🧾 Sobres de Booster Pack OP-15 One Piece Card Game (Japonés)",
-    "precio": 20000,
+    "precio": 19996,
     "imagen": "productos/berserk-tomo-1/teto3/figura_71.heic.webp, \nproductos/berserk-tomo-1/teto3/figura_72.heic.webp,",
     "disponibilidad": "DISPONIBLE",
     "descripcion": "Descripción: Sobres de refuerzo coleccionables en japonés del One Piece Card Game (OP-15 \"Aventura en la Isla de los Dioses\").\n\nDetalles: Producto 100% original de Bandai, ideal para jugadores y coleccionistas del TCG."
@@ -897,7 +897,6 @@
     "precio": 28000,
     "imagen": "productos/berserk-tomo-1/TCG/20261203_135538.webp, \nproductos/berserk-tomo-1/TCG/20261203_135542.webp, \nproductos/berserk-tomo-1/TCG/20261203_135548.webp",
     "disponibilidad": "DISPONIBLE",
-    "descripcion": "El valor equivale a un solo SOBRE :3  Descripción: Sobre de expansión oficial (Booster Pack) en inglés de la colección Mega Evolution — Delta Reign (ME06), protagonizada por el regreso de poderosas Megaevoluciones como Mega Rayquaza ex, Mega Malamar ex, Mega Golurk ex y Mega Golisopod ex. El set reúne más de 135 cartas (incluyendo ilustraciones especiales, cartas Ultra Raras y los nuevos Estadios Legendarios de doble carta), ideal para jugadores competitivos y coleccionistas que buscan chase cards de alto valor."
+    "descripcion": "Descripción: Sobre de expansión oficial (Booster Pack) en inglés de la colección Mega Evolution — Delta Reign (ME06), protagonizada por el regreso de poderosas Megaevoluciones como Mega Rayquaza ex, Mega Malamar ex, Mega Golurk ex y Mega Golisopod ex. El set reúne más de 135 cartas (incluyendo ilustraciones especiales, cartas Ultra Raras y los nuevos Estadios Legendarios de doble carta), ideal para jugadores competitivos y coleccionistas que buscan chase cards de alto valor."
   }
 ]
-  
