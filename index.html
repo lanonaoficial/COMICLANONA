@@ -234,7 +234,7 @@
             gap: 20px;
         }
 
-        /* BANNER PANORÁMICO */
+        /* BANNER PANORÁMICO RESPONSIVO */
         .banner-carousel-section {
             background: #1a1a1a;
             border-radius: var(--border-radius);
@@ -243,21 +243,29 @@
             position: relative;
             border: 2px solid var(--secondary);
             width: 100%;
-            height: 240px;
         }
+
         .banner-track {
             display: flex;
             width: 100%;
-            height: 100%;
             transition: transform 0.5s ease-in-out;
+            align-items: center;
         }
+
         .banner-item {
             min-width: 100%;
-            height: 100%;
+            flex-shrink: 0;
             display: block;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            line-height: 0;
+        }
+
+        .banner-item img {
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         /* FILTROS */
@@ -425,6 +433,28 @@
             opacity: 0.7;
         }
 
+        .btn-share-product {
+            width: 100%;
+            margin-top: 8px;
+            padding: 9px;
+            border-radius: 8px;
+            border: 2px solid var(--dark);
+            background: #fff;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-share-product:hover {
+            background: var(--secondary);
+        }
+
         /* MODALES Y CARRITO */
         .product-modal-overlay {
             position: fixed;
@@ -524,7 +554,7 @@
             .search-box { order: 3; width: 100%; max-width: 100%; margin-top: 4px; }
             .nav-menu { display: none; }
             .badge-slogan { font-size: 9px; padding: 4px 8px; }
-            .banner-carousel-section { height: 160px; }
+            .banner-item img { max-height: 200px; }
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .product-card { padding: 10px; }
             .product-img-box { height: 120px; }
@@ -626,6 +656,10 @@
 
                 <button class="btn-add-cart" id="modalAddBtn" style="padding: 10px; font-size: 14px; margin-top: 10px;">
                     <i class="fa-solid fa-cart-plus"></i> Agregar a mi orden
+                </button>
+
+                <button type="button" class="btn-share-product" id="modalShareBtn">
+                    <i class="fa-solid fa-share-nodes"></i> Compartir enlace del producto
                 </button>
             </div>
         </div>
@@ -797,17 +831,22 @@
             }
         }
 
+        function parseProductImages(rawImagen) {
+            if (!rawImagen || rawImagen.includes("Aquí va el link")) return [];
+            return rawImagen
+                .split(/[\n,]+/)
+                .map(img => img.trim())
+                .filter(img => img.length > 5 && !img.includes("drive.google.com/drive/folders"))
+                .map(img => encodeURI(img));
+        }
+
         function openProductModal(index) {
             const p = displayedProducts[index];
             if (!p) return;
 
             let cat = p.categoria || p.cat || "Coleccionable";
 
-            modalImagesList = [];
-            if (p.imagen && !p.imagen.includes("Aquí va el link")) {
-                modalImagesList = p.imagen.split(',').map(img => img.trim()).filter(img => img.length > 0);
-            }
-
+            modalImagesList = parseProductImages(p.imagen);
             modalCurrentImgIndex = 0;
             updateModalImageDisplay();
 
@@ -841,7 +880,48 @@
                 };
             }
 
+            const productId = p.id || `prod-${index}`;
+            const shareUrl = `${window.location.origin}${window.location.pathname}?producto=${encodeURIComponent(productId)}`;
+            window.history.replaceState({}, '', `?producto=${encodeURIComponent(productId)}`);
+
+            const shareBtn = document.getElementById('modalShareBtn');
+            if (shareBtn) {
+                shareBtn.onclick = () => shareProductLink(p.nombre, p.precio, shareUrl);
+            }
+
             document.getElementById('productModal').classList.add('active');
+        }
+
+        function shareProductLink(nombre, precio, url) {
+            const texto = `¡Mira este producto en COMICLANONA! 🎁✨\n*${nombre}* — $${precio.toLocaleString()}\n`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: `${nombre} | COMICLANONA`,
+                    text: texto,
+                    url: url
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    const btn = document.getElementById('modalShareBtn');
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-check" style="color:#28a745;"></i> ¡Enlace copiado!';
+                    setTimeout(() => { btn.innerHTML = original; }, 2200);
+                });
+            } else {
+                prompt('Copia el enlace de este producto:', url);
+            }
+        }
+
+        function checkSharedProductFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const sharedId = params.get('producto');
+            if (!sharedId) return;
+
+            const index = displayedProducts.findIndex((p, idx) => String(p.id || `prod-${idx}`) === sharedId);
+            if (index !== -1) {
+                openProductModal(index);
+            }
         }
 
         function updateModalImageDisplay() {
@@ -875,6 +955,7 @@
         function closeProductModal(event) {
             if (!event || event.target.id === 'productModal' || event.target.classList.contains('close-modal-btn')) {
                 document.getElementById('productModal').classList.remove('active');
+                window.history.replaceState({}, '', window.location.pathname);
             }
         }
 
@@ -908,6 +989,7 @@
                 products = await response.json();
                 document.getElementById('catalogStatus').innerText = `Catálogo cargado (${products.length} productos) ✨`;
                 renderProducts(products);
+                checkSharedProductFromUrl();
             } catch (error) {
                 console.error('Error cargando el catálogo:', error);
                 document.getElementById('catalogStatus').innerText = '❌ Error al leer productos.json';
@@ -951,10 +1033,7 @@
                     dotColor = "#ffc107";
                 }
 
-                let images = [];
-                if (p.imagen && !p.imagen.includes("Aquí va el link")) {
-                    images = p.imagen.split(',').map(img => img.trim()).filter(img => img.length > 0);
-                }
+                let images = parseProductImages(p.imagen);
 
                 let imageContent = '';
                 if (images.length > 0) {
@@ -1229,7 +1308,9 @@
             if (!track) return;
 
             track.innerHTML = bannerList.map(b => `
-                <a href="${b.link}" target="_blank" class="banner-item" style="background-image: url('${b.img}');"></a>
+                <a href="${b.link}" target="_blank" class="banner-item">
+                    <img src="${b.img}" alt="Banner COMICLANONA">
+                </a>
             `).join('');
 
             startBannerTimer();
@@ -1266,3 +1347,4 @@
     </script>
 </body>
 </html>
+```[cite: 14]
