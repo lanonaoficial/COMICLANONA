@@ -612,15 +612,15 @@
         </div>
 
         <div class="categories-filter" id="categoryFilter">
-            <button class="cat-btn active" onclick="filterCategory('todos')"><i class="fa-solid fa-border-all"></i> Todos</button>
-            <button class="cat-btn" onclick="filterCategory('Manga')"><i class="fa-solid fa-book-open"></i> Manga</button>
-            <button class="cat-btn" onclick="filterCategory('Figura')"><i class="fa-solid fa-chess-knight"></i> Figuras</button>
-            <button class="cat-btn" onclick="filterCategory('TCG')"><i class="fa-solid fa-clone"></i> TCG</button>
-            <button class="cat-btn" onclick="filterCategory('Juegos')"><i class="fa-solid fa-gamepad"></i> Juegos</button>
-            <button class="cat-btn" onclick="filterCategory('Accesorios')"><i class="fa-solid fa-gem"></i> Accesorios</button>
-            <button class="cat-btn" onclick="filterCategory('Personalizados')"><i class="fa-solid fa-wand-magic-sparkles"></i> Personalizados</button>
-            <button class="cat-btn" onclick="filterCategory('Poster')"><i class="fa-solid fa-image"></i> Posters</button>
-            <button class="cat-btn" onclick="filterCategory('Ropa')"><i class="fa-solid fa-shirt"></i> Ropa</button>
+            <button class="cat-btn active" onclick="filterCategory('todos', event)"><i class="fa-solid fa-border-all"></i> Todos</button>
+            <button class="cat-btn" onclick="filterCategory('Manga', event)"><i class="fa-solid fa-book-open"></i> Manga</button>
+            <button class="cat-btn" onclick="filterCategory('Figura', event)"><i class="fa-solid fa-chess-knight"></i> Figuras</button>
+            <button class="cat-btn" onclick="filterCategory('TCG', event)"><i class="fa-solid fa-clone"></i> TCG</button>
+            <button class="cat-btn" onclick="filterCategory('Juegos', event)"><i class="fa-solid fa-gamepad"></i> Juegos</button>
+            <button class="cat-btn" onclick="filterCategory('Accesorios', event)"><i class="fa-solid fa-gem"></i> Accesorios</button>
+            <button class="cat-btn" onclick="filterCategory('Personalizados', event)"><i class="fa-solid fa-wand-magic-sparkles"></i> Personalizados</button>
+            <button class="cat-btn" onclick="filterCategory('Poster', event)"><i class="fa-solid fa-image"></i> Posters</button>
+            <button class="cat-btn" onclick="filterCategory('Ropa', event)"><i class="fa-solid fa-shirt"></i> Ropa</button>
         </div>
 
         <div>
@@ -752,6 +752,8 @@
     <script>
         let products = [];
         let displayedProducts = [];
+        const PRODUCTS_PER_PAGE = 24;
+        let visibleProductsCount = PRODUCTS_PER_PAGE;
         let cart = [];
         let currentCategory = 'todos';
         let paymentMethod = 'Nequi';
@@ -852,7 +854,7 @@
 
             document.getElementById('modalCat').innerText = cat;
             document.getElementById('modalTitle').innerText = p.nombre;
-            document.getElementById('modalPrice').innerText = `$${p.precio.toLocaleString()}`;
+            document.getElementById('modalPrice').innerText = `$${Number(p.precio || 0).toLocaleString()}`;
             
             const descElem = document.getElementById('modalDescription');
             descElem.classList.remove('expanded');
@@ -875,7 +877,7 @@
                 modalAddBtn.style.background = "linear-gradient(135deg, var(--primary), #b3000d)";
                 modalAddBtn.style.cursor = "pointer";
                 modalAddBtn.onclick = () => {
-                    addToCart(p.id || index, p.nombre.replace(/'/g, ""), p.precio);
+                    addToCart(p.id || index, String(p.nombre || "").replace(/'/g, ""), p.precio);
                     closeProductModal();
                 };
             }
@@ -893,7 +895,7 @@
         }
 
         function shareProductLink(nombre, precio, url) {
-            const texto = `¡Mira este producto en COMICLANONA! 🎁✨\n*${nombre}* — $${precio.toLocaleString()}\n`;
+            const texto = `¡Mira este producto en COMICLANONA! 🎁✨\n*${nombre}* — $${Number(precio || 0).toLocaleString()}\n`;
 
             if (navigator.share) {
                 navigator.share({
@@ -918,8 +920,14 @@
             const sharedId = params.get('producto');
             if (!sharedId) return;
 
-            const index = displayedProducts.findIndex((p, idx) => String(p.id || `prod-${idx}`) === sharedId);
+            const normalizedSharedId = sharedId.trim();
+            const index = products.findIndex((p, idx) => String(p.id || `prod-${idx}`).trim() === normalizedSharedId);
             if (index !== -1) {
+                displayedProducts = products;
+                if (index >= visibleProductsCount) {
+                    visibleProductsCount = Math.ceil((index + 1) / PRODUCTS_PER_PAGE) * PRODUCTS_PER_PAGE;
+                    renderProducts(products, false);
+                }
                 openProductModal(index);
             }
         }
@@ -983,12 +991,12 @@
 
         async function loadProductsFromFolder() {
             try {
-                const response = await fetch('productos/productos.json?v=' + new Date().getTime());
+                const response = await fetch('productos/productos.json');
                 if (!response.ok) throw new Error('No se encontró el archivo productos/productos.json');
                 
                 products = await response.json();
                 document.getElementById('catalogStatus').innerText = `Catálogo cargado (${products.length} productos) ✨`;
-                renderProducts(products);
+                renderProducts(products, true);
                 checkSharedProductFromUrl();
             } catch (error) {
                 console.error('Error cargando el catálogo:', error);
@@ -1005,8 +1013,10 @@
             }
         }
 
-        function renderProducts(filteredList) {
+        function renderProducts(filteredList, resetPagination = true) {
             displayedProducts = filteredList;
+            if (resetPagination) visibleProductsCount = PRODUCTS_PER_PAGE;
+
             const grid = document.getElementById('productsGrid');
             grid.innerHTML = '';
 
@@ -1015,10 +1025,12 @@
                 return;
             }
 
-            filteredList.forEach((p, index) => {
-                let cat = p.categoria || p.cat || "Coleccionable";
-                
-                let estado = (p.disponibilidad || "DISPONIBLE").toUpperCase().trim();
+            const sliceToRender = filteredList.slice(0, visibleProductsCount);
+
+            sliceToRender.forEach((p, index) => {
+                const cat = p.categoria || p.cat || "Coleccionable";
+                const estado = (p.disponibilidad || "DISPONIBLE").toUpperCase().trim();
+
                 let stockClass = "stock-disponible";
                 let stockText = "Disponible";
                 let dotColor = "#28a745";
@@ -1033,40 +1045,45 @@
                     dotColor = "#ffc107";
                 }
 
-                let images = parseProductImages(p.imagen);
+                const images = parseProductImages(p.imagen);
+                const safeName = String(p.nombre || "").replace(/'/g, "");
+                const isAgotado = estado.includes("AGOTADO");
 
-                let imageContent = '';
-                if (images.length > 0) {
-                    imageContent = `
-                    <div class="carousel-container" id="carousel-${index}" style="position:relative; width:100%; height:100%; overflow:hidden;">
-                        <span class="product-tag">${cat}</span>
-                        <div class="carousel-slide" style="width:100%; height:100%; background-image: url('${images[0]}'); background-size: contain; background-position: center; background-repeat: no-repeat;" data-images='${JSON.stringify(images)}' data-current="0"></div>
-                        ${images.length > 1 ? `
-                        <button class="carousel-btn prev" onclick="moveSlide(event, ${index}, -1)" style="position:absolute; left:5px; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:22px; height:22px; cursor:pointer;"><i class="fa-solid fa-chevron-left" style="font-size:9px;"></i></button>
-                        <button class="carousel-btn next" onclick="moveSlide(event, ${index}, 1)" style="position:absolute; right:5px; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:22px; height:22px; cursor:pointer;"><i class="fa-solid fa-chevron-right" style="font-size:9px;"></i></button>
-                        ` : ''}
-                    </div>
-                    `;
-                } else {
-                    imageContent = `
-                    <div class="carousel-container" style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
-                        <span class="product-tag">${cat}</span>
-                        <i class="fa-solid fa-box" style="font-size: 30px; color: #ccc;"></i>
-                    </div>
-                    `;
-                }
+                const imageContent = images.length > 0
+                    ? `
+                        <div class="carousel-container" id="carousel-${index}" style="position:relative; width:100%; height:100%; overflow:hidden;">
+                            <span class="product-tag">${cat}</span>
+                            <img
+                                class="carousel-slide"
+                                src="${images[0]}"
+                                alt="${safeName}"
+                                loading="lazy"
+                                decoding="async"
+                                style="width:100%; height:100%; object-fit:contain; display:block;"
+                                data-images='${JSON.stringify(images)}'
+                                data-current="0"
+                            >
+                            ${images.length > 1 ? `
+                                <button class="carousel-btn prev" onclick="moveSlide(event, ${index}, -1)" style="position:absolute; left:5px; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:22px; height:22px; cursor:pointer;"><i class="fa-solid fa-chevron-left" style="font-size:9px;"></i></button>
+                                <button class="carousel-btn next" onclick="moveSlide(event, ${index}, 1)" style="position:absolute; right:5px; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:22px; height:22px; cursor:pointer;"><i class="fa-solid fa-chevron-right" style="font-size:9px;"></i></button>
+                            ` : ''}
+                        </div>
+                      `
+                    : `
+                        <div class="carousel-container" style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                            <span class="product-tag">${cat}</span>
+                            <i class="fa-solid fa-box" style="font-size: 30px; color: #ccc;"></i>
+                        </div>
+                      `;
 
-                let isAgotado = estado.includes("AGOTADO");
-                let btnHtml = isAgotado ? 
-                    `<button class="btn-add-cart agotado" disabled><i class="fa-solid fa-ban"></i> Agotado</button>` :
-                    `<button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${p.id || index}', '${p.nombre.replace(/'/g, "")}', ${p.precio})"><i class="fa-solid fa-cart-plus"></i> Agregar</button>`;
+                const btnHtml = isAgotado
+                    ? `<button class="btn-add-cart agotado" disabled><i class="fa-solid fa-ban"></i> Agotado</button>`
+                    : `<button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${p.id || index}', '${safeName}', ${p.precio})"><i class="fa-solid fa-cart-plus"></i> Agregar</button>`;
 
                 grid.innerHTML += `
                     <div class="product-card" onclick="openProductModal(${index})">
                         <div>
-                            <div class="product-img-box">
-                                ${imageContent}
-                            </div>
+                            <div class="product-img-box">${imageContent}</div>
                             <div class="product-details">
                                 <div class="product-category-label">${cat}</div>
                                 <h4>${p.nombre}</h4>
@@ -1074,7 +1091,7 @@
                         </div>
                         <div>
                             <div class="product-price-stock">
-                                <span class="product-price">$${p.precio.toLocaleString()}</span>
+                                <span class="product-price">$${Number(p.precio || 0).toLocaleString()}</span>
                                 <span class="stock-status ${stockClass}">
                                     <i class="fa-solid fa-circle" style="font-size:7px; color: ${dotColor};"></i> ${stockText}
                                 </span>
@@ -1084,29 +1101,44 @@
                     </div>
                 `;
             });
+
+            if (filteredList.length > visibleProductsCount) {
+                const remaining = filteredList.length - visibleProductsCount;
+                grid.innerHTML += `
+                    <div style="grid-column: 1 / -1; display:flex; justify-content:center; margin-top: 10px;">
+                        <button type="button" class="cat-btn active" onclick="loadMoreProducts()">
+                            Ver más productos (${remaining} restantes)
+                        </button>
+                    </div>
+                `;
+            }
         }
 
-        function filterCategory(cat) {
+        function loadMoreProducts() {
+            visibleProductsCount += PRODUCTS_PER_PAGE;
+            renderProducts(displayedProducts, false);
+        }
+
+        function filterCategory(cat, ev) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
 
             if (cat === 'todos') {
-                renderProducts(products);
+                renderProducts(products, true);
             } else {
                 renderProducts(products.filter(p => {
-                    let productoCat = (p.categoria || p.cat || "").toLowerCase().trim();
-                    let targetCat = cat.toLowerCase().trim();
-
+                    const productoCat = (p.categoria || p.cat || "").toLowerCase().trim();
+                    const targetCat = cat.toLowerCase().trim();
                     return productoCat === targetCat;
-                }));
+                }), true);
             }
         }
 
         function filterProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = products.filter(p => p.nombre.toLowerCase().includes(query));
-            renderProducts(filtered);
+            const filtered = products.filter(p => String(p.nombre || "").toLowerCase().includes(query));
+            renderProducts(filtered, true);
         }
 
         function addToCart(id, name, price) {
@@ -1183,7 +1215,7 @@
                         <div class="cart-item">
                             <div class="cart-item-info">
                                 <h5>${item.name}</h5>
-                                <span>$${item.price.toLocaleString()} c/u</span>
+                                <span>$${Number(item.price || 0).toLocaleString()} c/u</span>
                             </div>
                             <div class="cart-item-controls">
                                 <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
@@ -1277,6 +1309,7 @@
         function moveSlide(event, productIndex, direction) {
             event.stopPropagation();
             const container = document.getElementById(`carousel-${productIndex}`);
+            if (!container) return;
             const slide = container.querySelector('.carousel-slide');
             const images = JSON.parse(slide.getAttribute('data-images'));
             let currentIndex = parseInt(slide.getAttribute('data-current'));
@@ -1286,7 +1319,7 @@
             if (currentIndex >= images.length) currentIndex = 0;
 
             slide.setAttribute('data-current', currentIndex);
-            slide.style.backgroundImage = `url('${images[currentIndex]}')`;
+            slide.src = images[currentIndex];
         }
 
         const bannerList = [
@@ -1296,6 +1329,7 @@
             },
             {
                 img: "assets/banners/IMPORTANTE 3.webp",
+                link: "#"
             }
         ];
 
@@ -1306,11 +1340,14 @@
             const track = document.getElementById('bannerTrack');
             if (!track) return;
 
-            track.innerHTML = bannerList.map(b => `
-                <a href="${b.link}" target="_blank" class="banner-item">
-                    <img src="${b.img}" alt="Banner COMICLANONA">
-                </a>
-            `).join('');
+            track.innerHTML = bannerList.map(b => {
+                const targetAttr = b.link && b.link !== '#' ? 'target="_blank" rel="noopener"' : '';
+                return `
+                    <a href="${b.link || '#'}" ${targetAttr} class="banner-item">
+                        <img src="${b.img}" alt="Banner COMICLANONA">
+                    </a>
+                `;
+            }).join('');
 
             startBannerTimer();
         }
