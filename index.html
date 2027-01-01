@@ -1346,20 +1346,35 @@
         let bannerInterval;
 
         function initBannerCarousel() {
-            const track = document.getElementById('bannerTrack');
-            if (!track) return;
+    const track = document.getElementById('bannerTrack');
+    const section = document.getElementById('bannerSection');
+    if (!track || !bannerList.length) return;
 
-            track.innerHTML = bannerList.map(b => {
-                const targetAttr = b.link && b.link !== '#' ? 'target="_blank" rel="noopener"' : '';
-                return `
-                    <a href="${b.link || '#'}" ${targetAttr} class="banner-item">
-                        <img src="${b.img}" alt="Banner COMICLANONA">
-                    </a>
-                `;
-            }).join('');
+    track.innerHTML = bannerList.map((b, i) => {
+        const href = b.link && b.link.trim() !== '' ? b.link : '#';
+        const targetAttr = href !== '#' ? 'target="_blank" rel="noopener"' : '';
+        return `
+            <a href="${href}" ${targetAttr} class="banner-item">
+                <img src="${b.img}" alt="Banner COMICLANONA ${i + 1}" onerror="this.closest('.banner-item').style.display='none'">
+            </a>
+        `;
+    }).join('');
 
-            startBannerTimer();
-        }
+    let touchStartX = 0;
+    if (section) {
+        section.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        section.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diff) > 40) moveBanner(diff < 0 ? 1 : -1);
+        }, { passive: true });
+    }
+
+    showBanner(0);
+    startBannerTimer();
+}
+
 
         function showBanner(index) {
             const track = document.getElementById('bannerTrack');
