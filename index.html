@@ -233,25 +233,29 @@
             flex-direction: column;
             gap: 20px;
         }
+
+        /* BANNER PANORAMICO RESPONSIVO */
         .banner-carousel-section {
-    background: #ffcc00;
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-    position: relative;
-    border: 2px solid var(--secondary);
-    width: 100%;
-    max-width: 100%;
-    aspect-ratio: 16 / 6;
-    min-height: 170px;
-    max-height: 460px;
+            background: #ffcc00;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            position: relative;
+            border: 2px solid var(--secondary);
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 16 / 6;
+            min-height: 170px;
+            max-height: 460px;
         }
+
         .banner-track {
             display: flex;
             width: 100%;
             height: 100%;
             transition: transform 0.45s ease-in-out;
         }
+
         .banner-item {
             flex: 0 0 100%;
             width: 100%;
@@ -261,6 +265,7 @@
             justify-content: center;
             background: #ffcc00;
         }
+
         .banner-item img {
             width: 100%;
             height: 100%;
@@ -268,14 +273,22 @@
             display: block;
         }
 
-        @media (max-width: 768px) {
-            .banner-carousel-section {
-                aspect-ratio: 4 / 3;
-                min-height: 210px;
-                max-height: 320px;
-            }
+        .banner-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            z-index: 10;
         }
 
+        .banner-nav-btn.prev { left: 8px; }
+        .banner-nav-btn.next { right: 8px; }
 
         /* FILTROS */
         .categories-filter {
@@ -563,7 +576,6 @@
             .search-box { order: 3; width: 100%; max-width: 100%; margin-top: 4px; }
             .nav-menu { display: none; }
             .badge-slogan { font-size: 9px; padding: 4px 8px; }
-            .banner-carousel-section { aspect-ratio: 16 / 10; min-height: 160px; max-height: 280px; }
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .product-card { padding: 10px; }
             .product-img-box { height: 120px; }
@@ -608,7 +620,7 @@
             </ul>
 
             <div class="badge-slogan">
-                ¡Si no encuentras,<br><span>lo que buscas!<br><span>Nos puedes escribir💖</span>
+                ¡Si no encuentras,<br><span>lo que buscas!</span><span>Nos puedes escribir💖</span>
             </div>
         </div>
     </header>
@@ -616,8 +628,8 @@
     <main class="main-content">
         <div class="banner-carousel-section" id="bannerSection">
             <div class="banner-track" id="bannerTrack"></div>
-            <button onclick="moveBanner(-1)" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; z-index: 10;">‹</button>
-            <button onclick="moveBanner(1)" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; z-index: 10;">›</button>
+            <button type="button" class="banner-nav-btn prev" onclick="moveBanner(-1)" aria-label="Banner anterior">‹</button>
+            <button type="button" class="banner-nav-btn next" onclick="moveBanner(1)" aria-label="Siguiente banner">›</button>
         </div>
 
         <div class="categories-filter" id="categoryFilter">
@@ -645,7 +657,7 @@
     <div class="product-modal-overlay" id="productModal" onclick="closeProductModal(event)">
         <div class="product-modal-card" onclick="event.stopPropagation()">
             <button class="close-modal-btn" onclick="closeProductModal()">✕</button>
-            
+
             <div class="modal-img-box" id="modalImg" onclick="openZoomModal()">
                 <button class="modal-nav-btn prev" id="modalPrevBtn" onclick="event.stopPropagation(); moveModalImage(-1)">‹</button>
                 <button class="modal-nav-btn next" id="modalNextBtn" onclick="event.stopPropagation(); moveModalImage(1)">›</button>
@@ -656,7 +668,7 @@
                 <span class="product-category-label" id="modalCat">Categoría</span>
                 <h3 id="modalTitle">Nombre del Producto</h3>
                 <div class="modal-price" id="modalPrice">$0</div>
-                
+
                 <div class="modal-description-box">
                     <h5><i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Descripción del Producto:</h5>
                     <p class="description-text" id="modalDescription">Cargando descripción...</p>
@@ -691,7 +703,7 @@
             <h3><i class="fa-solid fa-receipt"></i> Mi Pedido 🎄</h3>
             <button class="close-cart-btn" onclick="toggleCart()">✕</button>
         </div>
-        
+
         <div class="cart-sidebar-body">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 6px;">
                 <span style="font-size: 11px; color: #666;">Artículos seleccionados</span>
@@ -832,7 +844,7 @@
             const imgBox = document.getElementById('modalImg');
 
             desc.classList.toggle('expanded');
-            
+
             if (desc.classList.contains('expanded')) {
                 btn.innerText = "Recortar texto";
                 imgBox.style.height = "150px";
@@ -855,7 +867,7 @@
             const p = displayedProducts[index];
             if (!p) return;
 
-            let cat = p.categoria || p.cat || "Coleccionable";
+            const cat = p.categoria || p.cat || "Coleccionable";
 
             modalImagesList = parseProductImages(p.imagen);
             modalCurrentImgIndex = 0;
@@ -864,7 +876,7 @@
             document.getElementById('modalCat').innerText = cat;
             document.getElementById('modalTitle').innerText = p.nombre;
             document.getElementById('modalPrice').innerText = `$${Number(p.precio || 0).toLocaleString()}`;
-            
+
             const descElem = document.getElementById('modalDescription');
             descElem.classList.remove('expanded');
             document.getElementById('toggleDescBtn').innerText = "Mostrar texto completo";
@@ -874,7 +886,7 @@
             descElem.innerText = desc;
 
             const modalAddBtn = document.getElementById('modalAddBtn');
-            let estado = (p.disponibilidad || "DISPONIBLE").toUpperCase().trim();
+            const estado = (p.disponibilidad || "DISPONIBLE").toUpperCase().trim();
             if (estado.includes("AGOTADO")) {
                 modalAddBtn.innerText = "Agotado";
                 modalAddBtn.disabled = true;
@@ -992,7 +1004,7 @@
             modalCurrentImgIndex += direction;
             if (modalCurrentImgIndex < 0) modalCurrentImgIndex = modalImagesList.length - 1;
             if (modalCurrentImgIndex >= modalImagesList.length) modalCurrentImgIndex = 0;
-            
+
             const zoomImg = document.getElementById('zoomImg');
             zoomImg.src = modalImagesList[modalCurrentImgIndex];
             updateModalImageDisplay();
@@ -1002,7 +1014,7 @@
             try {
                 const response = await fetch('productos/productos.json');
                 if (!response.ok) throw new Error('No se encontró el archivo productos/productos.json');
-                
+
                 products = await response.json();
                 document.getElementById('catalogStatus').innerText = `Catálogo cargado (${products.length} productos) ✨`;
                 renderProducts(products, true);
@@ -1010,7 +1022,7 @@
             } catch (error) {
                 console.error('Error cargando el catálogo:', error);
                 document.getElementById('catalogStatus').innerText = '❌ Error al leer productos.json';
-                
+
                 const grid = document.getElementById('productsGrid');
                 grid.innerHTML = `
                     <div style="grid-column: 1/-1; text-align:center; padding: 30px 15px; background: #fff3f3; border: 2px dashed #e60012; border-radius: 12px; margin: 10px 0;">
@@ -1192,7 +1204,7 @@
             deliveryMethod = method;
             document.getElementById('delTienda').classList.toggle('selected', method === 'Recoger en tienda');
             document.getElementById('delEnvio').classList.toggle('selected', method === 'Envío a domicilio');
-            
+
             const addressGroup = document.getElementById('shippingAddressGroup');
             if (method === 'Envío a domicilio') {
                 addressGroup.style.display = 'block';
@@ -1263,25 +1275,25 @@
                 return;
             }
 
-            let subtotal = cart.reduce((acc, i) => acc + ((i.price || 0) * (i.qty || 1)), 0);
-            let totalItems = cart.reduce((acc, i) => acc + (i.qty || 1), 0);
-            let feeAddi = paymentMethod === 'Addi' ? subtotal * 0.09 : 0;
-            let total = Math.round(subtotal + feeAddi);
+            const subtotal = cart.reduce((acc, i) => acc + ((i.price || 0) * (i.qty || 1)), 0);
+            const totalItems = cart.reduce((acc, i) => acc + (i.qty || 1), 0);
+            const feeAddi = paymentMethod === 'Addi' ? subtotal * 0.09 : 0;
+            const total = Math.round(subtotal + feeAddi);
 
-            let addressInput = document.getElementById('shippingAddress');
-            let addressText = addressInput ? addressInput.value.trim() : '';
+            const addressInput = document.getElementById('shippingAddress');
+            const addressText = addressInput ? addressInput.value.trim() : '';
             if (deliveryMethod === 'Envío a domicilio' && !addressText) {
                 alert('Por favor ingresa tu dirección y ciudad para el envío.');
                 return;
             }
 
-            let lines = [];
+            const lines = [];
             lines.push("🧾 *FACTURA DE LA NONA :D* 🧾");
             lines.push("¡Hola COMICLANONA! 🎁🎄 Quiero realizar el siguiente pedido:\n");
 
             cart.forEach(i => {
-                let itemName = i.name || i.nombre || "Producto coleccionable";
-                let itemPrice = (i.price || 0) * (i.qty || 1);
+                const itemName = i.name || i.nombre || "Producto coleccionable";
+                const itemPrice = (i.price || 0) * (i.qty || 1);
                 lines.push(`• ${i.qty || 1}x *${itemName}* — $${itemPrice.toLocaleString()}`);
             });
 
@@ -1309,8 +1321,8 @@
 
             lines.push("\n¡Quedo atenta! ✨");
 
-            let message = lines.join('\n');
-            let encodedMessage = encodeURIComponent(message);
+            const message = lines.join('\n');
+            const encodedMessage = encodeURIComponent(message);
 
             window.open(`https://wa.me/573002506144?text=${encodedMessage}`, '_blank');
         }
@@ -1346,35 +1358,34 @@
         let bannerInterval;
 
         function initBannerCarousel() {
-    const track = document.getElementById('bannerTrack');
-    const section = document.getElementById('bannerSection');
-    if (!track || !bannerList.length) return;
+            const track = document.getElementById('bannerTrack');
+            const section = document.getElementById('bannerSection');
+            if (!track || !bannerList.length) return;
 
-    track.innerHTML = bannerList.map((b, i) => {
-        const href = b.link && b.link.trim() !== '' ? b.link : '#';
-        const targetAttr = href !== '#' ? 'target="_blank" rel="noopener"' : '';
-        return `
-            <a href="${href}" ${targetAttr} class="banner-item">
-                <img src="${b.img}" alt="Banner COMICLANONA ${i + 1}" onerror="this.closest('.banner-item').style.display='none'">
-            </a>
-        `;
-    }).join('');
+            track.innerHTML = bannerList.map((b, i) => {
+                const href = b.link && b.link.trim() !== '' ? b.link : '#';
+                const targetAttr = href !== '#' ? 'target="_blank" rel="noopener"' : '';
+                return `
+                    <a href="${href}" ${targetAttr} class="banner-item">
+                        <img src="${b.img}" alt="Banner COMICLANONA ${i + 1}" onerror="this.closest('.banner-item').style.display='none'">
+                    </a>
+                `;
+            }).join('');
 
-    let touchStartX = 0;
-    if (section) {
-        section.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        section.addEventListener('touchend', e => {
-            const diff = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(diff) > 40) moveBanner(diff < 0 ? 1 : -1);
-        }, { passive: true });
-    }
+            let touchStartX = 0;
+            if (section) {
+                section.addEventListener('touchstart', e => {
+                    touchStartX = e.changedTouches[0].clientX;
+                }, { passive: true });
+                section.addEventListener('touchend', e => {
+                    const diff = e.changedTouches[0].clientX - touchStartX;
+                    if (Math.abs(diff) > 40) moveBanner(diff < 0 ? 1 : -1);
+                }, { passive: true });
+            }
 
-    showBanner(0);
-    startBannerTimer();
-}
-
+            showBanner(0);
+            startBannerTimer();
+        }
 
         function showBanner(index) {
             const track = document.getElementById('bannerTrack');
@@ -1407,3 +1418,4 @@
     </script>
 </body>
 </html>
+```[cite: 12]
